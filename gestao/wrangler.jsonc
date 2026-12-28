@@ -1,0 +1,56 @@
+// ==========================================================================
+// Configuração do Worker da gestão — gestao.jeffcompany.com.br
+//
+// Este arquivo manda na publicação da GESTÃO, e só dela. O Worker que serve
+// a landing page da jardinagem publica a partir da raiz do repositório e não
+// enxerga este arquivo: o wrangler procura configuração na pasta onde roda e
+// nas de cima, nunca nas de baixo.
+//
+// No Cloudflare, o Worker que usa este arquivo precisa ter:
+//   - nome exatamente "jardinagem-gestao" (igual ao "name" abaixo)
+//   - diretório raiz "gestao"
+//   - comando de implantação "npx wrangler deploy"
+// ==========================================================================
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jardinagem-gestao",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+
+  // A tela é servida desta mesma pasta. O que NÃO deve ser servido — este
+  // arquivo, o código do Worker, o esquema do banco — está no .assetsignore.
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+
+  // O banco. Crie com:
+  //   npx wrangler d1 create jardinagem-gestao
+  // e cole aqui o database_id que ele imprimir. Não é senha: sozinho ele
+  // não dá acesso a nada.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jardinagem-gestao",
+      "database_id": "COLE-AQUI-O-ID-QUE-O-WRANGLER-IMPRIMIR"
+    }
+  ],
+
+  // Com "custom_domain", a publicação cria o domínio e o DNS sozinha.
+  "routes": [
+    { "pattern": "gestao.jeffcompany.com.br", "custom_domain": true }
+  ],
+
+  // A LIÇÃO DE SETEMBRO DE 2026, repetida aqui de propósito.
+  //
+  // Todo Worker nasce com um endereço .workers.dev, e o Cloudflare Access do
+  // domínio NÃO vale nele. Foi por um endereço desses que o painel ficou
+  // quatro dias abrindo sem login.
+  //
+  // Aqui dentro tem dinheiro, endereço e telefone de cliente. Desligado no
+  // arquivo, cada publicação desliga de novo.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "observability": { "enabled": true }
+}

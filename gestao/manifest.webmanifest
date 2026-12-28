@@ -1,0 +1,16 @@
+{
+  "name": "Gestão — Jardinagem Jeff Company",
+  "short_name": "Jardinagem",
+  "description": "Quanto entra, quanto sai e quanto sobra em cada dia de jardinagem.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1711",
+  "theme_color": "#060D09",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
