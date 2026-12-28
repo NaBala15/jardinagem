@@ -332,7 +332,7 @@ function telaClientes() {
           </div>
           <div style="text-align:right">
             <div style="font-weight:700">${R.dinheiro(c.valor_visita)}</div>
-            <div class="meta">${mes ? R.dinheiroCurto(mes) + '/mês' : 'avulso'}</div>
+            <div class="meta">${c.frequencia === 'avulso' ? 'avulso' : R.dinheiroCurto(mes) + '/mês'}</div>
           </div>
         </div>
       </div>`;
